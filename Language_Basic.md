@@ -8,6 +8,7 @@
 7. [Composite Data Type] (#composite-data-type)
 8. [Object-oriented] (#object-oriented)
 9. [Concurrency] (#concurrency)
+10. [Exception] (#exception)
 
 Language Included: Bourne Shell Script, Go, ...
 
@@ -88,6 +89,12 @@ z=`expr $z + 1`
 echo $z #You got 6!
 ```
 
+***
+## Ruby
+### Optional Initialization
+```
+  something ||= initial_val;
+```
 ***
 ## Go
 ### Variable declaration
@@ -222,6 +229,26 @@ type Fahrenheit float64
   done < myfile
 ```
 ***
+#Javascript
+### Loop
+Basic for loop
+```
+var str_accum = "";
+for (var i = 0; i < 10; i++) {
+  str+accum += i;
+}
+console.log(str_accum);
+```
+Loop through obj
+````
+var ary = [1, 2, 3];
+ary.sth = 'sth';
+console.log('loop through obj: in');
+for (let i in ary) console.log(i); //including properties
+for (let i of ary) console.log(i); //only iterable items
+```
+### if/while/do_while/switch are the same as in Java/C, trivial
+***
 ##Go
 ### Loop
 The *for* loop is the only loop statement in Go, with different forms.
@@ -308,6 +335,40 @@ Switch without a condition is the same as 'switch true'
 ***
 # Basic Data Type
 ***
+## JavaScript
+### Literals
+```
+//integer literal
+var int = 0;
+int = 3;
+int = 1000000;
+console.log(int);
+var hex = 0x100;
+console.log(hex);
+
+var bin = 0b110;
+console.log(bin);
+
+//array literal
+
+var coffees = ["French Roast", "Colombian", "Kona"];
+console.log(coffees)
+```
+### Const
+```
+const f=5;
+console.log(f);//5
+f=6;
+consoel.log(f);//5
+```
+### Type conversion
+```
+var one = "1.1"
+var two = "2.2"
+var sum = parseFloat(one) + (+two);
+console.log(sum); //~3.3
+```
+***
 ## Go
 ### built-in type
 bool
@@ -364,6 +425,123 @@ const World = "世界"
 ***
 # Function
 ***
+## Ruby
+### Closure
+```
+def counter
+  n = 0
+  return Proc.new {n+=1}
+end
+a = counter
+a.call # 1
+a.call # 2
+b = counter
+b.call # 1
+a.call # 3
+```
+### Proc
+Object version of a block 
+```
+(1..3).each { |x| puts x*2 }
+p = Proc.new { |x| pus x*2 }
+(1..3).each(&p)
+proc.call 2
+```
+#### Proc vs Block
+1. Procs are objects, blocks are not.
+2. At most one block can appear in an argument list; in contrast, you can pss multiple procs to methods.
+```
+def multiple_procs(proc1, proc2)
+  proc1.call
+  proc2.call
+end
+```
+### Lambda
+```
+lam = lambda { |x| puts x*2 }
+(1..3).each(&lam)
+lam.call 3
+```
+#### Lambda vs Proc
+1. Lambdas check the number of arguments, while procs do not
+2. Lambdas and procs treat the 'return' keyword differently 
+2.1 return inside of a lambda triggers the code right outside of the lambda code.
+2.2 return inside of a proc triggers the code outside of the method where the proc is being executed. Use 'next' instead.
+***
+## Javascript
+### Hoisted Declaration
+Function declaration is hoisted.
+```
+function foo() {
+  bar();
+  function bar() {
+  }
+}
+```
+But assignment performed by them are not. (can't use var bar = function () {} in the above example)
+
+### Arguments
+```
+function f() {return arguments}
+var args = f('a','b','c');
+console.log(args.length);//3
+console.log(args[0]);//'a'
+```
+Argument is not an array. Use Array function to deal wth arguments:
+```
+function printArguments() {
+  Array.prototype.forEach.call(arguments, function(item){
+    console.log(item);
+  });
+}
+```
+#### optional parameters
+function pair(x, y) {
+  x=x||0; y=y||0;
+  return [x, y];
+}
+#### default parameters
+function multiple(a, b=1) {
+  return a*b;
+}
+#### Rest parameter
+function multiply2(mulplier, ...theArgs) {
+  return theArgs.map(x => multiplier * x);
+}
+var arr = mulply2(2, 1, 2, 3);
+### Closure
+Multiple instances of the variable can stay alive at the same time.
+```
+  function wrapValue(n) {
+    var localVar = n;
+    return function() {return localVar;};
+  }
+  var wrap1 = wrapValue(1);
+  var wrap2 = wrapValue(2);
+  console.log(wrap1);//1
+  console.log(wrap2);//2
+```
+Closure could be thought of that the function keyward as "freezing" the code in its body and wraping it into a package.
+```
+function multiplier(factor) {
+  return function(number) {
+    return number * factor;
+  }
+}
+var twice = multiplier(2);
+console.log(twice(5));//10
+console.log(twice(6));//12
+```
+Call the outer function and specify arguments for both outer and inner function
+```
+function outside(x) {
+  return function inside(y) {
+    return x + y ;
+  }
+}
+console.log(outside(5)(3));//8
+```
+***
 ## Go
 ### Arguments and Multiple Return Values
 Omit type declaration from all but the last.
@@ -395,7 +573,32 @@ A defer statement defers the execution of a function until the surrounding funct
 ```
 #### Stacking defers
 Deferred function calls are pushed onto a stack, when a function returns, its deferred calls are executed in last-in-first-out order.
-
+### Function Values
+#### Passing function as variables.
+```
+  func compute(fn func(float64, float64) float64) float65 {
+    return fn(3, 4)
+  }
+  func main() {
+    hypot := func(x, y float64) float64 {
+      return math.Sqrt(x*x, y*y)
+    }
+  }
+  fmt.Println(hypot(5, 12))
+  fmt.Println(compute(hypot))
+```
+#### Function as closure
+Implement a fibonacci function that returns a function (a closure) that returns successive fibonacci numbers.
+*Tricky!!*
+```
+func fibonacci() func() int {
+  fn, fn_1 := 1, 0
+  return func() int {
+    fn, fn_1 = fn+fn_1, fn
+    return fn-fn_1
+  }
+}
+```
 ***
 # String Format
 ***
@@ -415,6 +618,59 @@ Deferred function calls are pushed onto a stack, when a function returns, its de
 ```
 ***
 # Composite Data Type
+***
+## JavaScript
+### Array (flexible size)
+```javascript
+  var fruits = ["Apple", "Banana"];
+  console.log(fruits.length);
+  //Add to the end of an array
+  var newlength=fruits.push("Orange");
+  //remove from the end of an array
+  var last=fruits.pop();
+  //remove from the front of an array
+  var first=fruits.shift();
+  //Add to the front of an Array
+  newlength=fruits.unshift("Strawberry");
+  //find the index of an item in the Array
+  var pos = fruits.indexOf("Banana");
+  //other methods:
+  //concat, join, slice(start_index, upto_index)
+  //splice(index, count_to_remove[, addElement1[, addElement2[, ...]]])
+  //reverse, sort, sort(fn), lastIndexOf, filter, every, some,
+  //reduce(callback[, initialValue]), reduceRight
+```
+### Iterable
+function* declaration defins a generator function, which returns a Generator object.
+Generators are functions which can be exited and later re-entered.
+```
+var myIterable = {};
+myIterable[Symbol.iterator] = function* () {
+  yield 1;
+  yield 2;
+  yield 3;
+};
+console.log([...myIterable]); // [1, 2, 3]
+```
+The above example implements the @@iterator method, meaning that the object must have a property with a Symbol.iterator key.
+The iterator could be a generator as above, or it could be an object that implements 'next()', returning a map {value: obj, done: bool};
+
+```
+var someString = new String("hi");
+someString[Symbol.iterator] = function() {
+  return {
+    next: function() {
+      if (this._first) {
+        this._first = false;
+        return {value: "bye", done: false };
+      } else {
+        return {done: true};
+      }
+    },
+    _first: true
+  };
+}
+```
 ***
 ## Go
 ### Struct
@@ -557,32 +813,6 @@ var n = map[string]Vertex{
   delete(m, "Answer")
 
   v, ok := m["Answer"]
-```
-### Function Values
-#### Passing function as variables.
-```
-  func compute(fn func(float64, float64) float64) float65 {
-    return fn(3, 4)
-  }
-  func main() {
-    hypot := func(x, y float64) float64 {
-      return math.Sqrt(x*x, y*y)
-    }
-  }
-  fmt.Println(hypot(5, 12))
-  fmt.Println(compute(hypot))
-```
-#### Function as closure
-Implement a fibonacci function that returns a function (a closure) that returns successive fibonacci numbers.
-*Tricky!!*
-```
-func fibonacci() func() int {
-  fn, fn_1 := 1, 0
-  return func() int {
-    fn, fn_1 = fn+fn_1, fn
-    return fn-fn_1
-  }
-}
 ```
 ***
 #Object-Oriented
@@ -859,5 +1089,20 @@ func main() {
   }
   time.Sleep(time.Second)
   fmt.Println(c.Value("somekey"))
+}
+```
+***
+# Exception
+***
+## JavaScript
+```
+function throwException() {
+  throw new Error('Problem!');
+}
+try {
+  throwException()
+} catch (e) {
+  console.log(e);
+  console.log(e.stack);
 }
 ```
