@@ -185,6 +185,12 @@ type Fahrenheit float64
     echo "filename: $i"
   done
 
+  LIST="0 1 2 3 4"
+  for i in $LIST
+  do
+    echo $i
+  done
+
   while :  #must have space in between
   do
     echo "Please type something"
