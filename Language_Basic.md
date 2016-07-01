@@ -10,11 +10,12 @@
 9. [Concurrency] (#concurrency)
 10. [Exception] (#exception)
 
-Language Included: Bourne Shell Script, Go, ...
+Language Included: Bourne Shell Script, Go, Javascript, Ruby
 
 # Reference:
-Bourne Shell Manual
-Reference: A Tour of Go
+- Bourne Shell Manual
+- A Tour of Go
+- Ruby Tutorial
 
 ***
 # Program Structure
