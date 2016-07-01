@@ -12,8 +12,9 @@
 
 Language Included: Bourne Shell Script, Go, ...
 
-++Bourne Shell Manual++
-++Reference: A Tour of Go++
+# Reference:
+Bourne Shell Manual
+Reference: A Tour of Go
 
 ***
 # Program Structure
@@ -88,7 +89,59 @@ z=5
 z=`expr $z + 1`
 echo $z #You got 6!
 ```
+***
+## JavaScript
+### Basic value type operators.
+var yesorno = false;
+var number = 1234567890;
+var str = 'lalala';
 
+//arithmatic on NaN still gets a NaN
+var nan = NaN-1;
+console.log(nan);
+console.log();
+
+//same thing with infinity
+var ifi = Infinity-1;
+console.log(ifi);
+console.log();
+
+//compare NaN to Nan, Infinity to Infinity
+console.log('NaN==Nan? ' + (nan==nan).toString()); //false
+console.log('Infinity==Infinity? ' + (ifi==ifi-1).toString()); //false
+console.log();
+
+//compare null==undefined, and 0/false/""
+console.log('null==undefined? ' + (null==undefined).toString());//true
+console.log('null==0? ' + (null==0).toString());//false
+console.log('null==fale? ' + (null==false).toString());//false
+console.log('but !null is ' + (!null).toString()); //true
+console.log('and !undefined is also ' + (!undefined).toString()); //true
+console.log();
+
+//compare false, "", 0,  to each other, using  ==
+console.log('false==0? ' + (false==0).toString()); //true
+console.log('""==false? ' + (""==false).toString()); //true
+console.log('0==""? ' + (0=="").toString()); //true
+console.log();
+//compare false, "", 0,  to each other, using  ===
+console.log('false===0? ' + (false===0).toString()); //true
+console.log('""===false? ' + (""===false).toString()); //true
+console.log('0===""? ' + (0==="").toString()); //true
+console.log();
+
+//each object has unique identity
+var obj1 = {}
+var obj2 = {}
+console.log('obj1===obj2? ' + (obj1===obj2).toString());//false
+console.log('obj1===obj1? ' + (obj1===obj1).toString());//true
+
+var prim1 = 123;
+var prim2 = 123;
+
+console.log('prim1===prim2? ' + (prim1===prim2).toString());//true
+console.log('3 === 3? ' + (3===3).toString()); //true
+console.log('abc===abc? ' + ('abc'==='abc').toString()); //true
 ***
 ## Ruby
 ### Optional Initialization
@@ -229,7 +282,7 @@ type Fahrenheit float64
   done < myfile
 ```
 ***
-#Javascript
+## JavaScript
 ### Loop
 Basic for loop
 ```
@@ -248,6 +301,144 @@ for (let i in ary) console.log(i); //including properties
 for (let i of ary) console.log(i); //only iterable items
 ```
 ### if/while/do_while/switch are the same as in Java/C, trivial
+***
+## Ruby
+### Read File
+```
+#!ruby
+ARGF.each { |line| print line if line =~ /Ruby|\d\d:\d\d:\d\d|Space\sSpace/ }
+```
+### Loop
+```
+x=10
+while x>=0 do
+  puts x
+  x-=1
+end
+
+x = 0
+until x>10 do
+  puts x
+  x+=1
+end
+
+puts x-=1 while x > 0   # loop condition is tested first
+puts x+=1 until x >= 10 # loop condition is tested first
+
+x = 10
+begin           # the begin-end body is executed first
+  puts x        # before the condition is tested.
+  x -= 1
+end until x==0
+
+array = [1, 2, 3, 4, 5]
+for element in array
+  print element, " "
+end
+puts
+
+hash = {:a=>1, :b=>2, :c=>3}
+for k,v in hash
+  puts "#{k} => #{v}"
+end
+
+0.step(Math::PI, 0.1) {|x| puts Math.sin(x) }
+Status API Training Shop Blog About
+
+```
+###  Altering Control
+```
+#
+# altering control flow
+# return, break, next, redo, retry, throw, catch
+#
+
+# return (in a block)
+# return always causes the *enclosing method* to return, regardless of how deeply nested within blocks it is.
+
+def find(array, target)
+  array.each_with_index do |element, index|
+    return index if (element == target)
+  end
+  nil
+end
+puts find([1,2,3,4], 3)
+
+
+# 
+# break
+# when used in a block, break transfers control out of the block, out of the iterator that invoked the block.
+#
+[1,2,3,4].each do |a|
+  break if a==3
+  print a, " "
+end
+puts "here"
+
+#
+# next
+# using in block or loop,same meaning as continue in c/java
+# special usage in block with return value
+#
+
+squareroots = [1, 2, -1, 3].collect do |x|
+  next 0 if x<0
+  Math.sqrt(x)
+end
+puts squareroots.to_s
+
+
+#
+# redo
+# transfer control back to the top of the loop or block so that the iteration can start over.
+# use case example: to recover from input errors when prompting a user for input.
+puts "Please enter the first word you think of"
+words = %w(apple banana cherry) # shorthand for ["apple", "banana", "cherry"]
+response = words.collect do |word|
+  # Control returns here when redo is executed
+   print word + "> " # Prompt the user
+   response = gets.chop # Get a response
+   if response.size == 0 # If user entered nothing
+    word.upcase! # Emphasize the prompt with uppercase
+    redo # And skip to the top of the block
+   end
+   response # Return the response
+end
+
+#
+# retry
+# deprecated.
+#
+#
+```
+### Switch Case
+#### Case as If-Else
+```
+name = case
+        when x==1 then "one"
+        when x==2 then "two"
+        when x==3 then "three"
+        else "many"
+       end
+puts name
+```
+Condition inside case expression
+```
+x, y = 2, 1
+puts case
+      when x==2 || y==1 then "x is two or y is one"
+end
+```
+#### case for range
+```
+  tax = case income
+        when 0..7550
+            income * 0.1
+        when 7550..30650
+            755 + (income-7550) * 0.15
+        end
+  puts tax
+```
 ***
 ##Go
 ### Loop
@@ -368,6 +559,39 @@ var two = "2.2"
 var sum = parseFloat(one) + (+two);
 console.log(sum); //~3.3
 ```
+### Operators
+Right shift with zero fill
+```
+0b11111>>>1
+-3>>>0
+```
+New and delete
+```
+var objectName = new Date();
+delete objectName;
+```
+typeof
+```
+var n = 1;
+console.log(typeof n);
+```
+in
+```
+var trees = ["redwood", "bay", "cedar"];
+console.log(0 in trees);
+console.log(4 in trees);
+```
+instance of 
+```
+var theDay = new Date();
+if (theDay instance of Date) {
+}
+```
+Spread operator
+```
+var parts = ['shoulder', 'knees'];
+var lyrics ['head', ...parts, 'and', 'toes'];
+```
 ***
 ## Go
 ### built-in type
@@ -426,6 +650,21 @@ const World = "世界"
 # Function
 ***
 ## Ruby
+### Block
+```
+def two; yield 1, 2;end
+two {|x| p x} # 1
+two {|*x| p x} #[1, 2]
+two {|x, | p x } # 1
+
+def five; yield 1, 2, 3, 4, 5; end
+five {|head, *body, tail| p head, body, tail}
+
+def hashiter; yield :a=>1, :b=>2; end
+hashiter {|hash| p hash[:a]}
+
+printer = lambda {|&b| puts b.call}
+printer.call {"hi"}
 ### Closure
 ```
 def counter
@@ -468,7 +707,7 @@ lam.call 3
 2.1 return inside of a lambda triggers the code right outside of the lambda code.
 2.2 return inside of a proc triggers the code outside of the method where the proc is being executed. Use 'next' instead.
 ***
-## Javascript
+## JavaScript
 ### Hoisted Declaration
 Function declaration is hoisted.
 ```
@@ -494,6 +733,34 @@ function printArguments() {
     console.log(item);
   });
 }
+```
+```
+#
+# 5. reverse variable-length, expanding arrays in method call
+#
+def five(a, b, c, d, e)
+  puts "I was passed #{a} #{b} #{c} #{d} #{e}"
+end
+
+five(1, 2, 3, 4, 5)
+five(1, 2, 3, *['a', 'b'])
+five(*(10..14).to_a)
+
+#
+# 6. More Proc Object
+#
+
+print "(t)imes or (p)lus: "
+times = gets
+print "number :"
+number = gets.to_i
+
+if times =~ /^t/
+  calc = proc { |n| n*number }
+else
+  calc = proc { |n| n+number }
+end
+puts ((1..10).collect(&calc).join(', '))
 ```
 #### optional parameters
 function pair(x, y) {
@@ -540,6 +807,12 @@ function outside(x) {
   }
 }
 console.log(outside(5)(3));//8
+```
+IIFE (immediately invoked function expression)
+```
+(function(param){
+  var tmp = ...;//not a global variable, nor do param/args
+}(args));
 ```
 ***
 ## Go
@@ -617,7 +890,239 @@ func fibonacci() func() int {
   fmt.Printf(f, z, z)
 ```
 ***
+## Ruby
+```
+printf "Hello %s, Nice to meet you! A number: %d\n", "Jeremy", 100
+```
+***
 # Composite Data Type
+***
+## Ruby
+```
+# 
+# 1. Arrays
+#
+a = [3.14, "pie", 99] 
+puts "array length: " + a.length.to_s
+puts "index 0: " + a[0].to_s
+puts "a[3].nil? : " + a[3].nil?.to_s
+
+# 
+# 1.1 Accessing array index
+#
+puts "index -1: " + a[-1].to_s
+puts "index -99: " + a[-99].to_s
+puts "a[0, 3]: " + a[0, 3].to_s
+puts "a[2, 0]: " + a[2, 0].to_s
+puts "a[0...2]: " + a[0...2].to_s
+puts "a[0..2]: " + a[0..2].to_s
+
+b = [1, 2, 3, 4, 5]
+puts "b: " + b.to_s
+b[2, 2] = 'cat'
+puts "after b[2, 2] = 'cat' : " + b.to_s
+b[2, 0] = 'dog'
+puts "after b[2, 0] = 'dog' : " + b.to_s
+
+
+#
+# 1.2 array operator
+#
+
+a = [1,2,3] + [4, 5]
+puts "[1,2,3] + [4,5]"
+printf a.to_s + "\n"
+
+b = [2,3,4]
+c = a-b
+puts "[1,2,3,4,5] - [2,3,4]"
+printf c.to_s + "\n"
+
+a=[]
+a << 1 << 2 << 3 << [4,5,6]
+printf a.to_s + "\n"
+
+a=[0] * 8 
+printf a.to_s + "\n"
+
+a = [1,1,2,2,3,3,4]
+b = [5,5,4,4,3,3,2]
+puts (a | b).to_s + " duplicated removed \n"
+puts (b | a).to_s + " duplicated removed \n"
+puts (a & b).to_s + " duplicated removed \n"
+puts (b & a).to_s + " duplicated removed \n"
+
+#
+# 2 Hashes
+#
+
+h = { 'dog'=> 'canine', 'cat' => 'feline', 'donkey' => 'asinine'}
+puts "h.to_s " + h.to_s
+puts "h.length " + h.length.to_s
+puts h['dog']
+puts h['dog'].kind_of?(Integer)
+
+#
+# 3. Range
+#
+printf (1..10).to_a.to_s # inclusive range
+printf (1...10).to_a.to_s # excludes the specified high value.
+```
+### Regular Expression & String
+```
+#!/usr/bin/ruby
+line = 'Python is awesome'
+puts line
+
+if line =~ /Python .*/
+  puts 'match python'
+end
+
+line2 = line.sub(/Python/, "Ruby")
+puts "----" + line + " " + line2 + "----"
+line3 = line+" "+line2
+line4 = line3.gsub(/Python|Ruby/, "C++")
+puts "----" + line4 + "----"
+
+a = Regexp.new('^\s*[a-z]') #/^\s*[a-z]/
+b = /^\s*[a-z]/             #/^\s*[a-z]/
+c = %r{^\s*[a-z]}           #/^\s*[a-z]/
+
+def showRE(a,re)
+  if a =~ re
+    "#{$`}<<#{$&}>>#{$'}"
+  else
+    "no match"
+  end
+end
+showRE('very interesting', /t/) # very in<<t>>eresting
+showRE('Fats Waller', /ll/) # Fats Wa<<ll>>er
+
+#
+# Anchors: ^, $, \A, \Z, \b (boundary), \B (not boundary)
+#
+
+#
+# Character Classes []
+# []] # matching ] 
+# [-] # matching -
+# [^a-z] # negate a-z, matches any character that isn't a lowercase alphabtic.
+#
+# \d (digit), \D (non-digit), \s (white space), \S (nonwhitespace), \w (word character), \W (nonword character)
+#
+
+#
+# Repetition
+# *, +, ?, {m,n} {m,}
+
+puts "12:50am" =~ /(\d\d):(\d\d)(..)/  # 0
+puts "Hour is #$1, minute #$2" # "Hour is 12, minute 50"
+puts "12:50am" =~ /((\d\d):(\d\d))(..)/  # 0
+puts "Time is #$1" # "Time is 12:50"
+puts "Hour is #$2, minute #$3" # "Hour is 12, minute 50"
+puts "AM/PM is #$4"  # "AM/PM is am"
+#The ability to use part of the current match later in that match allows you to look for various forms of repetition.
+# match duplicated letter
+showRE('He said "Hello"', /(\w)\1/) # He said "He<<ll>>o"
+# match duplicated substrings
+showRE('Mississippi', /(\w+)\1/)  # M<<ississ>>ippi
+showRE('He said "Hello"', /(["']).*?\1/)  # He said <<"Hello">>
+showRE("He said 'Hello'", /(["']).*?\1/)  # He said <<'Hello'>>
+
+a = "the quick brown fox"
+a.sub(/^./) { $&.upcase } # "The quick brown fox"
+a.gsub(/[aeiou]/) { $&.upcase } # "thE qUIck brOwn fOx"
+
+re = /(\d+):(\d+)/     # match a time hh:mm
+md = re.match("Time: 12:34am")
+md.type » MatchData
+md[0]         # == $& » "12:34"
+md[1]         # == $1 » "12"
+md[2]         # == $2 » "34"
+md.pre_match  # == $` » "Time: "
+md.post_match # == $' » "am"
+```
+### String
+```
+#!/usr/bin/ruby
+a1 = %w( last first second)
+a1.each { |s| puts s }
+a2 = %w| 1 2 3|
+a2.each { |s| print s }
+puts
+puts "pi is about %.4f" % Math::PI
+puts "%s: %f" % ["pi", Math::PI]
+
+#
+# %q begins a string literal that follows single-quoted string rules.
+# %Q follows double-quoted string rules.
+# The first character following q or Q is the delimiter character, and
+# the string literal continues until a matching (unescaped) delimiter
+# is found.
+# If the opening delimiter is (, [, {, or <, then the matching
+# delimiter is ), }, or >.
+#
+puts %q(Don't worry about escaping ' characters!)
+puts %Q|"How are you?", he said|
+puts %Q-This string literal ends with a newline \n-
+
+#
+# Here Document << <<-
+# Omitted.
+
+
+#
+# Backtick command execution
+# return the output of the command as a "string"
+#
+a = `ls`
+
+#
+# String.new 
+#
+
+b = String.new
+puts b
+
+
+#
+# String operations
+#  
+#  +  creates a new string for the lefthand and righthand operands;
+#  <<  alters the lefthand operand rather then creating and returning
+#  a new object
+
+planet = "Earth"
+puts "Hello" + " " + planet
+planet_number = 1005
+puts "Hello planet #" + planet_number.to_s
+puts "Hello planet ##{planet_number}"
+
+greeting = "Hello"
+greeting << " " << "World"
+puts greeting
+
+#
+# indexing string with string 
+#
+
+s = "hello"
+while(s["l"])
+  s["l"] = "L"
+end
+puts s
+
+#
+# indexing a string using a regular expression
+#
+s = "google"
+vowel = /[aeiou]/
+while(s[vowel])
+  s[vowel] = '*'
+end
+
+puts s
+```
 ***
 ## JavaScript
 ### Array (flexible size)
@@ -670,6 +1175,20 @@ someString[Symbol.iterator] = function() {
     _first: true
   };
 }
+```
+#### Regular Expression
+str.replace and parenthesized substring matches
+```
+var re = /(\w+)\s)\w+)/;
+var str = "John Smith";
+var newstr = str.replace(re, "$2", "$1");
+```
+Advanced searching with flags: g, i, m, y
+```
+var re = new RegExp("\\w+\\s", "g");
+var str = "fee fi fo fum";
+var myArray = str.match(re);
+console.log(myArray);
 ```
 ***
 ## Go
@@ -817,6 +1336,114 @@ var n = map[string]Vertex{
 ***
 #Object-Oriented
 ***
+## JavaScript
+### Object
+Basic object declaration and property manipulation.
+```
+var jane = {
+  name: 'Jane',
+  describe: function() {
+    'use strict';
+    return 'Person named '+this.name;
+  };
+};
+console.log(jane.name);
+jane.newPropety = 'abc';
+console.log(jane.newProperty);//'abc'
+delete jane.newProperty;
+```
+#### Scope of 'this'
+Nested function inside a method cannot access this. Workaround is required.
+Workaround 1. Explicitly define a different var inside the function, then nested on can access it.
+```
+var jane = {
+  name: 'Jane',
+  friends: ['john', 'mark'],
+  logHiToFriends: function() {
+    'use strict';
+    var that = this;
+    this.friends.forEach(function (friend){
+      //nested function here cannot see 'this'
+      console.log(that.name + ' says hi to '+friend);
+     });
+  };
+};
+```
+Workaround 2. Passing 'this' as parameter
+```
+var jonae = {
+  name: 'Joane',
+  friends: ['john', 'mark'],
+  logHiToFriends: function() {
+    'use strict';
+    this.friends.forEach(function(friend){
+        console.log(this.name + ' says hi to '+friend);
+      }, this);
+  }
+};
+```
+#### Constructor
+```
+function Point(x, y) {
+  this.x = x;
+  this.y = y;
+}
+//create instance method
+Point.prototype.dist = function () {
+  return Math.sqrt(this.x*this.x + this.y*this.y);
+}
+//initialize an instance
+var p = new Point(3, 5);
+console.log(p.dist());
+console.log(p instanceof Point);
+```
+#### Getter and setter
+```
+var o = {
+  a: 7,
+  get b() {return this.a+1;},
+  set c(x) {this.a = x/2;}
+};
+o.c = 10;
+console.log(o.b);//6
+
+var O = {a: 0};
+Object.defineProperties(O,
+  {
+      "b": { get: function() {return this.a+1;}},
+      "c": { set: function(x) {this.a=x/2;}}
+  }
+);
+O.c = 10;
+console.log(O.b);//6
+```
+#### Inheritance
+1. without parameter
+```
+function Employee() {
+  this.name = "";
+  this.dept = "general";
+}
+function Manater() {
+  Employee.call(this);
+  this.reports = [];
+}
+Manager.prototype = Object.create(Employee.prototype);
+```
+2. with parameters
+```
+function Emp_p(name, dept) {
+  this.name = name || "";
+  this.dept = dept || "general";
+}
+function WorkBee_p(name, depot, projs) {
+  Emp_p.call(this, name, depot);
+  this.projects = projs || []
+}
+WorkBee_p.prototype = new Employee;
+var worker = new WorkBee_p("W", "Worker", [1, 2]);
+```
+***
 ## Go
 Go does not have classes. However, you can define methods on types.
 A method is a function with a special receiver argument.
@@ -941,7 +1568,212 @@ A type switch is a construct that permits several type assertions in series.
         //default
     }
   }
-  
+```
+***
+## Ruby
+### Class Basic
+```
+class Song
+  @@plays=0
+  # 
+  # 1. Initialization
+  # 1.1 Default Argument
+  #
+  attr_reader :duration, :name
+  def initialize(name, artist, duration=60)
+    @name       = name
+    @artist     = artist
+    @duration   = duration
+    @plays=0
+  end
+  #
+  # Override
+  #
+  def to_s
+    @name + " " + @artist + " " + "#{@duration}"
+  end
+  #
+  # Class Variables
+  #
+  def play
+    @plays+=1
+    @@plays+=1
+    "This song: #@plays plays. Total #@@plays plays."
+  end
+end
+
+#
+# 2. Calling function with multiple arguments, use parenthese
+#
+
+hello = Song.new("Hello", "Adele", 4)
+puts hello.to_s
+
+#
+# 3. Inheritance
+#
+
+class KaraokeSong < Song
+  def initialize(name, artist, duration, lyrics)
+    super(name, artist, duration)
+    @lyrics = lyrics
+  end 
+  def to_s
+    super + " #{@lyrics}"
+  end
+end
+
+ks = KaraokeSong.new("Hello", "Adele", 4, "Hello, how are you?\n")
+puts ks.to_s
+
+#
+# 4. Object and Attributes
+#
+
+class Single < Song
+  # => reader attribute
+  # attr_reader :name, :artist, :year
+  # attr_writer :name, :artist, :year
+  attr_accessor :name, :artist, :year, :duration
+  def initialize(name, artist, year)
+    super(name, artist)
+    @year = year
+  end
+  #
+  # Virtual Attributes
+  #
+  def durationInMinutes
+    @duration/60.0
+  end
+  def durationInMinutes=(value)
+    @duration = (value*60).to_i
+  end
+end
+
+asingle = Single.new("Hello", "Adele", 2015)
+asingle.durationInMinutes = 1
+puts "Duration of " + asingle.to_s + " is #{asingle.duration} seconds = #{asingle.durationInMinutes} minutes"
+
+puts hello.play
+puts ks.play
+puts asingle.play
+
+#
+# 5. Class Method
+#
+class SongList
+  MaxTime = 5*60  # 5 minutes
+  def SongList.isTooLong(aSong)
+    return "Is song #{aSong.name} too long? " + (aSong.duration > MaxTime).to_s
+  end
+end
+
+song1 = Song.new("Bycilops", "Fleck", 260)
+puts SongList.isTooLong(song1)
+song2 = Song.new("The Calling", "Santana", 468)
+puts SongList.isTooLong(song2)
+
+#
+# 6. Object Methods
+#
+
+o = "some string"
+puts o.class.to_s
+puts o.instance_of? String
+puts o.is_a? Object
+puts Object === o
+
+#
+# 7. Equality
+#     .equal?  is used to test whether two values refer to exactly the same object.
+
+a = "Ruby"
+b = c = "Ruby"
+puts a.equal?(b)
+puts b.equal?(c)
+
+#
+# 7.1 == operator
+#
+# Most classes redefine "==" operator for testing the value equality.
+
+#
+# 8. Object Order
+#
+# classes define an ordering by implementing the <=> operator.
+# which returns -1, 0, 1
+#
+# Comparable mixin module defining: <, <=, ==, >=, >, and between?()
+
+#
+# 9. Conversion
+#
+# 9.1 String, Array, Hash, Regexp, and IO all defines a class method named try_convert
+#
+# ex: Array.try_convert(o) returns o.to_ary if o defines that method; otherwise it returns nil.
+#
+
+#
+# 10. Copying object
+# clone and dup return a shallow copy of the object on which they are invoked.
+# unless the object being copied defines an initialize_copy() method.
+# classes can redefine clone and dup to produce any kind of copy desired.
+#
+# 10.1 Marshal
+
+def deepcopy(o)
+  Marshal.load(Marshal.dump(o))
+end
+
+#
+# 11. Frozen objects
+#
+
+s = "ice"
+s.freeze
+puts s.frozen?
+
+#
+# 12. Tainting Object
+# Marking unsafe objects
+#
+s = "untrusted"
+s.taint
+puts s.tainted?
+s.upcase.tainted?
+s[3,4].tainted?
+
+#
+# Access Control
+#
+
+class MyClass
+  def method1
+  end
+  def method2
+  end
+  def method3
+  end
+  def method4
+  end
+
+  def initialized
+  end
+
+  public :method1, :method4
+  private :method2
+  protected :method3
+  private_class_method :new  #hide :new
+end
+```
+### Type Switch
+```
+puts case x
+  when String then "string"
+  when Numeric then "number"
+  when TruClass, FalseClass then "boolean"
+  else "other"
+end
 ```
 ***
 # Concurrency
@@ -1092,6 +1924,127 @@ func main() {
 }
 ```
 ***
+## Ruby
+### Concurrent Iterator
+```
+module Enumerable
+  def conmap (&block)
+    threads = []
+    self.each do |item|
+      threads << Thread.new {block.call(item)}
+    end
+    threads.map {|t| t.value}
+  end
+  # one liner
+  def concurrently
+    map {|item| Thread.new {yield item}}.each {|t| t.join}
+  end
+end
+```
+### Conject (Concurrent Inject)
+```
+module Enumerable
+  def conject(initial, mapper, injector)
+    q = Queue.new
+    count = 0
+    each do |ite|
+      Thread.new do
+        q.enq(mapper[item])
+      end
+      count += 1
+    end
+    t = Thread.new do
+      x = initial
+      while count > 0
+        x = injector[x, q.deq]
+        count -= 1
+      end
+    end
+    t.value
+  end
+
+a = [-2, -1, 0, 1, 2]
+mapper = lambda {|x| x*x}
+reducer = lambda {|total, x| total+=x}
+puts a.conject(0, mapper, reducer)
+```
+
+### Condition Variable
+```
+require 'monitor.rb'
+
+buf = []
+buf.extend(MonitorMixin)
+empty_cond = buf.new_cond
+
+# consumer
+Thread.start do
+  loop do
+    buf.synchronize do
+      empty_cond.wait_while { buf.empty? }
+      print buf.shift
+    end
+  end
+end
+
+# producer
+while line = ARGF.gets
+  buf.synchronize do
+    buf.push(line)
+    empty_cond.signal
+  end
+end
+```
+### Lock
+```
+class BankAccount
+  def init(name, checking, savings)
+    @name, @checking, @savings = name, checking, savings
+    @lock = Mutex.new
+  end
+
+  def transfer_from_savings(x)
+    @lock.synchronize {
+      @savings -= x
+      @checking += x
+    }
+  end
+
+  def report
+    @lock.synchronize {
+      "#@name\nChecking: #@checking\nSavings: #@savings"
+    }
+  end
+end
+```
+### Multithread Server
+```
+#!/usr/bin/ruby
+require 'socket'
+
+def handle_client(c)
+  while true
+    input = c.gets.chop
+    break if !input
+    break if input=="quit"
+    c.puts(input.reverse)
+    c.flush
+  end
+  c.close
+end
+
+server = TCPServer.open(5000)
+
+while true
+  client = server.accept
+  Thread.start(client) do |c|
+    handle_client(c)
+  end
+end
+Status API Training Shop Blog About
+
+```
+***
 # Exception
 ***
 ## JavaScript
@@ -1105,4 +2058,48 @@ try {
   console.log(e);
   console.log(e.stack);
 }
+```
+## Ruby
+### Catch
+```
+catch :missing_something do
+  throw :missing_something
+end
+```
+### Rescue
+```
+def method_name(x)
+# The body of the method goes here.
+# Usually, the method body runs to completion without exceptions # and returns to its caller normally.
+rescue
+# Exception-handling code goes here.
+# If an exception is raised within the body of the method, or if # one of the methods it calls raises an exception, then control # jumps to this block.
+puts $!, $@
+# $! the last exception object raised. 
+# $@ the stack trace of the last exception, equivalent to $!.backtrace
+else
+# If no exceptions occur in the body of the method # then the code in this clause is executed.
+ensure
+# The code in this clause is executed no matter what happens in the
+# body of the method. It is run if the method runs to completion, if
+# it throws an exception, or if it executes a return statement.
+end
+```
+
+***
+# HTML Parser
+***
+## Ruby
+### NokoGiri 
+```
+require 'open-uri'
+require 'nokogiri'
+require 'iconv'
+
+to, from = 'utf-8', 'big5'
+ic = Iconv.new(to, from)
+doc = Nokogiri::HTML(ic.iconv(open("some big5 encoging page")), nil, "Big5")
+doc.search("td").map do |cell|
+  puts cell.text
+end
 ```
