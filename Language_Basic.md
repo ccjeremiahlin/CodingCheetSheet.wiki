@@ -92,6 +92,7 @@ echo $z #You got 6!
 ***
 ## JavaScript
 ### Basic value type operators.
+```
 var yesorno = false;
 var number = 1234567890;
 var str = 'lalala';
@@ -142,6 +143,7 @@ var prim2 = 123;
 console.log('prim1===prim2? ' + (prim1===prim2).toString());//true
 console.log('3 === 3? ' + (3===3).toString()); //true
 console.log('abc===abc? ' + ('abc'==='abc').toString()); //true
+```
 ***
 ## Ruby
 ### Optional Initialization
