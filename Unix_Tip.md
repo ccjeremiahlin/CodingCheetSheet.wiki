@@ -25,6 +25,11 @@ ex:
   work !~ /START/
   num ~ /(one|two|three)/
 
+## if statement juxtaposed with regex matching
+flow control should be surrounded by {} 
+```
+cat /click/srcr2/es0/stats_xml  | awk '/5B:01/ {set=1} {if(set==1){print}} /<\/entry>/ {set=0;}'
+```
 #xargs
 Reference: www.thegeekstuff.com
 ```
