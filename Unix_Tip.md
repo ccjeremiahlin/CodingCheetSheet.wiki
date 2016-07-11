@@ -50,3 +50,12 @@ $ find . -name '*.c' | xargs grep 'stdlib.h'
 ./xvirus.c:#include
 ./temp.c:#include
 ```
+
+#seq
+A good shell utility to generate a range of number
+```
+for i in $(seq 1 100) 
+do
+    print $i
+done
+```
