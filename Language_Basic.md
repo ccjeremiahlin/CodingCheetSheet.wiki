@@ -9,6 +9,7 @@
 8. [Object-oriented] (#object-oriented)
 9. [Concurrency] (#concurrency)
 10. [Exception] (#exception)
+11. [File IO] (#file-io)
 
 Language Included: Bourne Shell Script, Go, Javascript, Ruby
 
@@ -19,6 +20,14 @@ Language Included: Bourne Shell Script, Go, Javascript, Ruby
 
 ***
 # Program Structure
+***
+## Swift
+Semicolons are required if you want to write multiple seperate statements on a single lin;
+let cat = "cat"; print(cat)
+***
+## Ruby
+include: mixes in specified module methods as instance methods in the target class.
+extend: mixes in specified module methods as class methods in the target class.
 ***
 ## Go
 Use *package* to indicate the package that the current source file belongs to.
@@ -64,8 +73,43 @@ func init() {
 ***
 # Variables and Scope
 ***
+## Swift
+### Constans and Variables
+```
+let maximumNumberOfLoginAttemtps = 10
+var currentLoginAttempt = 0
+```
+#### Declare multiple constants or multiple variables
+```
+var x = 0.0, y=0.0, z=0.0
+```
+#### Type Annotation
+```
+var welcomeMessage: String
+welcomeMessage = "Hello"
+var red, green, blue: Double
+```
+### String interpolation
+print("The current value of welcomeMessage is \(welcomeMessage)")
+### Tuple Assignment
+let (x, y) = (1, 2)
+### Nil Coalescing Operator
+```
+a ?? b
+```
+Equivalent to 
+```
+a != nil ? a! : b
+```
+Usage example
+```
+  let defaultColorName = "red"
+  var userDefinedColorName: String?
+  var colorNameToUse = userDefinedColorName ?? defaultColorName
+```
+***
 ## Shell
-###declare
+### declare
 ```
 z = 1 #error, will show "z: command not found"
 ```
@@ -147,12 +191,22 @@ console.log('abc===abc? ' + ('abc'==='abc').toString()); //true
 ```
 ***
 ## Ruby
+### Scope
+```
+$global_name = "ruby" # global variable
+$$class_var = "class" # class/module variable
+var_name = "local" # local variable
+```
 ### Optional Initialization
 ```
   something ||= initial_val;
 ```
 ***
 ## Go
+### Scope
+global variable is visible package-wise.
+local variable is visible function-wise.
+Capitalized name is regarded as exported name. ex: fmt.Println()
 ### Variable declaration
 ```go
 var s string
@@ -235,6 +289,118 @@ type Fahrenheit float64
 ```
 ***
 # Control Flow
+***
+## Swift
+### for-in loop
+```
+  for index in 1...5 {
+    print("\(index) times 5 is \(index * 5)")
+  }
+```
+If index or counter value is not required in the block
+```
+  var base = 3
+  var power = 10
+  var answer = 1
+  for _ in 1...power {
+    answer *= base
+  }
+  print("\(base) to the power of \(power) is \(answer)")
+  //"3" to the power of 10 is 59409
+```
+Iterate over array
+```
+ var names = ["Alice", "Bob", "Charlie"]
+ for name in names {
+ }
+```
+Iterate over array with index
+```
+  for (index, name) in names.enumerate() {
+  }
+```
+Iterate over dictionary
+```
+  let numberOfLegs = ["spider":8, "ant":6, "cat":4]
+  for (name, legCount) in numberOfLegs {
+  }
+```
+### While Loop
+Basic while loop
+```
+  while v < limit {
+    v += 1
+  }
+```
+Repeat while (do-while in C/C++)
+```
+  repeat {
+    v += 1
+  } while v < limit
+```
+### If
+```
+  temperatureInFahrenheit = 90
+  if temperatureInFahrenheit <= 32 {
+  } else if temperatureInFahrenheit >= 86 {
+  } else {
+  }
+```
+### Switch
+In contrast with "switch" statements in C and Objective-C, "switch" statements in Swift do not fall through the bottom of each case and into the next one by default.
+Instead, the entire switch statement finishes its execution as soon as the first matching switch case is completed.
+The body of each case must contain at least one executable statement.
+```
+  let someCharacter: Character = "e"
+  switch someCharacter {
+  case "a", "e", "i", "o", "u":
+    print("\(someCharacter) is a vowel")
+  case "b", "c", "d", "f", "g", "h", "j", "k", "l", "m",
+       "n", "p", "q", "r", "s", "t", "v", "w", "x", "y", "z":
+    print("\(someCharacter) is a consonant")
+  default:
+    print("\(someCharacter) is not a vowel or a consonant")
+  }
+```
+#### Interval Matching
+```
+  switch approximateCount {
+  case 0:
+    
+  case 1..<5:
+  case 5..<12:
+  case 12..<100:
+  case 100..<1000:
+  default:
+  }
+```
+#### Tuple Matching
+```
+  switch somePoint {
+  case (0, 0)://early match exits the switch statement
+    print("origin")
+  case (_, 0):
+    print("x-axis")
+  case (0, _):
+    print("y-axis")
+  case (-2...2, -2...2):
+    print("inside the box")
+  default:
+    print("outside of the box")
+  }
+```
+#### Tuple Matching and Value Bindings
+```
+  let anotherPoint = (2, 0)
+  switch anotherPoint {
+  case (let x, 0):
+    print("on the x-axis with an x value of \(x)")
+  case (0, let y):
+    print("on the y-axis with a y value of \(y)")
+  case let (x, y):
+    print("somewhere else at (\(x), \(y))
+  }
+```
 ***
 ## Shell
 ```shell
@@ -529,6 +695,108 @@ Switch without a condition is the same as 'switch true'
 ***
 # Basic Data Type
 ***
+## Swift
+### Basic Type
+Int, Int32, Int64, Int8, Int16
+UInt, UInt32, UInt64
+Double, Float //Double: 64bit, Float: 32bit
+#### Default Values
+Int8.max, Int8.min, UInt8.max, UInt8.min, ...
+### Numeric Literals
+```
+let decimalInteger = 17
+let binaryInteger = 0b10001
+let octalInteger = 0o21
+let hexadecimalInteger = 0x11
+```
+#### Floating point literals
+Floating-point literals can be decimal or hexadecimal.
+1.25e2 means 1.25 x 10^2 or 125.0
+1.25e-1 means 1.25 x 10^(-2) or 0.0125
+0xFp2 means 15 x 2^2, or 60.
+0xFp-2 means 15 x 2^(-2) or 3.75
+#### Extra formatting in literals
+```
+let paddedDouble = 000123.456
+let oneMillion = 1_000_000
+let justOverOneMillion = 1_000_000.000_000_1
+```
+### Type conversion
+```
+let twoThousand: UInt16 = 2_000
+let one: UInt8 = 1
+let twoThousandAndOne = twoThousand + UInt16(one)
+
+### Type Aliases
+```
+typealias AudioSample = UInt16
+var maxAmplitudeFound = AudioSample.min //0
+```
+
+### Boolean Literals
+```
+let orangeAreOrange = true
+let turnipsAreDelicious = false
+```
+Note that swift's type safety prevents non-Boolean values from being substituted for Bool.
+The following example reports a compile-time error:
+```
+let i = 1
+if i {
+  // this example will not compile, and will report an error
+}
+```
+### Tuples
+Tuples group multiple values into a single compound value. The values within a tuple can be of any type and do not have to be of the same type as each other.
+```
+let http404Error = (404, "Not Found")
+let (statusCode, statusMessage) = http404Error // decompose a tuple's contents into separate constants or variables.
+
+//or
+let (justTheStatusCode, _) = http404Error
+
+//or
+print("The Status code is \(http404Error.0)")
+print("The status message is \(http404Error.1)")
+```
+Given tuple elements names.
+```
+let http200Status = (statusCoe: 200, description: "OK")
+print("The status code is \(http200Status.statusCode)")
+print("The status messages is \(http200Status.description)")
+```
+### Optional
+If the initializer fails, it returns an optional value, which might contain some real value or it might contain no value at all (nil).
+```
+  var serverResponseCode: Int? = 404
+  serverResponseCode = nil
+  var surveyAnswer: String?
+  // surveyAnswer is automatically set to nil
+```
+If statements and Forced unwrapping
+```
+if convertedNumber != nil {
+  print("Converted number has an integer value of \(convertedNumber!).")
+}
+```
+Optional Binding
+```
+if let firstNumber = Int("4"), secondNumber = Int("42") where firstNumber < secondNumber {
+  print("\(firstNumber) < \(secondNumber)")
+}
+```
+#### Explicitly unwrapping optional
+```
+  let possibleString: String? = "An optional String"
+  let forcedString: String = possibleString!
+```
+#### Implicitly unwrapping optional
+```
+  let assumedString: String! = "An implicitly unwrapped optional string"
+  let implicitString: String = assumedString // no need for an exclamation mark
+```
+We can still treat an implicitly unwrapped optional like a normal optional, to check if it contains a value; or use optional binding (if let statement)
+***
 ## JavaScript
 ### Literals
 ```
@@ -689,7 +957,12 @@ p = Proc.new { |x| pus x*2 }
 (1..3).each(&p)
 proc.call 2
 ```
-#### Proc vs Block
+### Method
+#### Passing method inside the same class
+(&method(:the_target_method_name))
+#### Passing some class's method or instance method
+(&class_name.method(:the_target_method_name))
+### Proc vs Block
 1. Procs are objects, blocks are not.
 2. At most one block can appear in an argument list; in contrast, you can pss multiple procs to methods.
 ```
@@ -899,6 +1172,180 @@ printf "Hello %s, Nice to meet you! A number: %d\n", "Jeremy", 100
 ```
 ***
 # Composite Data Type
+***
+## Swift
+### Closed Range
+(a...b) defines a range that runs from a to b
+```
+  for index in 1...5 {
+    print("\(index) times 5 is \(index * 5)")
+  }
+```
+### Half-Open Range
+(a..<b)
+```
+  let names = ["Anna", "Alex", "Brian", "Jack"]
+  let count = names.count
+  for i in 0..<count {
+    print("Person \(i + 1) is called \(names[i])")
+  }
+```
+```
+  var welcom = "hello"
+  let range = welcome.endIndex.advancedBy(-6)..<welcom.endIndex
+  welcome.removeRange(range)
+```
+### String
+Initialization
+```
+  var emptyString = ""
+  var anotherEmptyString = String()
+```
+Is Empty
+```
+  if emptyString.{
+    print("nothing here")
+  }
+```
+Mutability
+```
+  var varStr = "Horse"
+  varStr += " and carriage"
+```
+
+Swift's String is a value type.
+### Character
+Accessing individual character in a String
+```
+  for character in "dog!".characters {
+    print(character)
+  }
+```
+Creating an array of characters.
+```
+  let catCharacters: [Character] = ["C", "a", "t", "!"]
+  let catString = String(catCharacters)
+```
+### Array
+Creating an Empty Array
+```
+  var someInts = [Int]()
+  print("someInts is of type [Int] with \(someInts.count) items.")
+  //adding an element
+  someInts.append(3)
+  //if the context already provides type information, such as a function argument or an already typed variable or constan, you can create an emtpy array with an empty array literal.
+  someInts = []
+```
+Creating an array with a default value
+```
+  var threeDoubles = [Double](count: 3, repeatedValue: 0.0)
+```
+Creating an array by adding two array together
+```
+  var sixDoubles = threeDoubles + anotherThreeDoubles
+```
+Array Literals [value1, value2, value3]
+```
+var shoppingList: [String] = ["Eggs", "Milk"]
+//or, Thanks to type inference
+var shopplingL``
+  var letters = Set<Character>()
+  print("letters is of type Set<Character> with \(letters.count) items.")
+  var letters = Set<Character>()
+  print("letters is of type Set<Character> with \(letters.count) items.")ists = ["Eggs", "Milk"]
+```
+#### Subscript syntax
+Use subscript syntax to change a range of values at once.
+```
+  shoppingList[4...6] = ["Bananas", "Apples"]
+```
+Note, you can't use subscript syntax to append a new item to the end of an array.
+#### Iterating over an Array
+Interate over the entire set of values in an array
+```
+  for item in shoppingList {
+    print(item)
+  }
+```
+Use enumerate() method to iterate over the array with index.
+```
+  for (index, value) in shoppingList.enumerate() {
+    print("Item \(index + 1): \(value)")
+  }
+```
+### Set
+```
+  var letters = Set<Character>()
+  print("letters is of type Set<Character> with \(letters.count) items.")
+  letters.insert("a")
+  letters = [] //still Set<Character> but empty
+  if letters.contains("a") {
+    print("contains 'a'")
+  }
+  for cha in letters {
+    print("\(cha)")
+  }
+  for cha in letters.sort() {
+    print("\(cha)")
+  }
+```
+#### Creating a set with Array Literal
+```
+  var favoriteGenres: Set<String> = ["Rock", "Classical", "Hip Hop"]
+  var favoriteGenres2: Set = ["Rock", "Classical", "Hip Hop"] //<String> could be omitted since the type could be inferred from the literals
+```
+#### Set operations
+```
+oddDigits.union(evenDigits).sort()
+oddDigits.intersect(evenDigits).sort()
+oddDigits.subtract(singleDigitPrimeNumbers).sort()
+oddDigits.exclusiveOr(singleDigitPrimeNumbers).sort()
+houseAnimals.isSubsetOf(farmAnimals)
+farmAnimals.isSupersetOf(houseAnimals)
+farmAnimals.isDisjointWith(cityAnimals)
+```
+### Dictionary
+```
+  var namesOfIntegers = [Int: String]()
+  namesOfIntegers[16] = "sixteen"
+  namesOfInteger = [:] //empty
+```
+#### Dictionary Literal
+```
+  var airports: [String: String] = ["YYZ": "Toranto Pearson", "DUB": "Dublin"]
+  var airports_short = ["YYZ": "Toranto Pearson", "DUB": "Dublin"]
+```
+#### Update Value method
+```
+  if let oldValue = airports.updateValue("Dublin Airport", forKey: "DUB") {
+      print("The old value for DUB is \(oldValue)")
+  }
+  airports["APL"] = nil //this will remove both key-value pair
+  //or
+  if let removedValue = airports.removeValueForKey("DUB") {
+      print("DUB is updated from \(removedValue)")
+  } else {
+      print("DUB not found")
+  }
+```
+#### Iterating over a Dictionary
+```
+  for (airportCode, airportName) in airports {
+    print("\(airportCode): \(airportName)")
+  }
+
+  for airportCode in airports.keys {
+    //
+  }
+  for airportName in airports.values {
+    //
+  }
+```
+#### Obtain hash keys/values
+```
+  let airportCodes = [String](airports.keys)
+  let airportNames = [String](airports.values)
+```
 ***
 ## Ruby
 ```
@@ -2050,6 +2497,26 @@ Status API Training Shop Blog About
 ***
 # Exception
 ***
+## Swift
+A function indicates that it can throw an error by including the 'throws' keyword
+```
+ func canThrowAnError() throws {
+  // this function may or may not throw an error
+ }
+```
+Swift automatically propagates errors out of their current scope until they are handled by a catch clause.
+```
+do {
+  try canThrowAnError()
+} catch {
+}
+```
+### Assertion
+```
+  let age = -3
+  assert(age >= 0, "A person's age cannot be less than zero")
+```
+***
 ## JavaScript
 ```
 function throwException() {
@@ -2106,3 +2573,16 @@ doc.search("td").map do |cell|
   puts cell.text
 end
 ```
+***
+# File IO
+***
+## Ruby
+Ruby way of reading standard input or files specified by the arguments
+```
+ARGF.each do |line|
+  puts line
+end
+```
+The above script works by cat something > ruby thescripts or ruby thescript file1 file2 file3
+***
+
