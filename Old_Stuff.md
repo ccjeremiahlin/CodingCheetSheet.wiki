@@ -4,6 +4,8 @@ Table of Content
 3. [Class and Object] (#class-and-object)
 4. [Exception] (#exception)
 5. [Enumeration] (#enumeration)
+6. [Preprocessing Directives] (#preprocessing-directives)
+
 Reference: tutorialspoint
 
 Only special bits are listed.
@@ -377,3 +379,28 @@ int main()
    return 0;
 }
 ```
+
+***
+# Preprocessing Directives
+***
+## Stringify
+```
+#define printDBL ( exp ) printf( #exp " = %f ", exp)
+printDBL ( 4 * atan(1.0));
+```
+the above macro call will expand to 
+```
+printf( "4 * atan(1.0)" "= %f", 4 * atan(1.0));
+```
+## Token-pasting operator
+```
+#define TEXT_A "hello, world!"
+#define msg(x) puts( TEXT_ ## X )
+msg(A);
+```
+the above macro call will expand to 
+```
+puts(TEXT_A);
+```
+Note that token-pasting only works when the pasted tokens form a defined MACRO.
+ex: The TEXT_A must exists.
