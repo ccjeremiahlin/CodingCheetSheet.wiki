@@ -401,6 +401,42 @@ The body of each case must contain at least one executable statement.
     print("somewhere else at (\(x), \(y))
   }
 ```
+#### where
+```
+  let yetAnotherPoint = (1, -1)
+  switch yetAnotherPoint {
+  case let (x, y) where x==y:
+    print("(\(x), \(y)) is on the line x==y")
+  case let (x, y) where x==-y:
+    print("(\(x), \(y)) is on the line x==-y")
+  case let (x, y):
+    print("arbitrary point")
+  }
+```
+### Control Transfer Statements
+1. continue
+2. break
+3. fallthrough
+4. return
+5. throw
+#### Labeled Statements
+```
+  label_name: while condition {
+    statements
+  }
+```
+### guard and early exit
+```
+  guard let name = person["name"] else {
+    return
+  }
+```
+### Checking API availability
+```
+  if #available(iOS 9, OSX 10.10, *) {
+  } else {
+  }
+```
 ***
 ## Shell
 ```shell
@@ -919,6 +955,25 @@ const World = "世界"
 ```
 ***
 # Function
+***
+## Swift
+### Functions without Parameters
+```
+  func sayHello() -> String {
+    return "Hello!"
+  }
+```
+### Functions with multiple Parameters
+```
+  func sayHello(personName: String, alreadyGreeted: Bool) -> String {
+  }
+```
+### Function without Return Values
+```
+  func sayGoodBye(personName  : String) {
+    print("Goodbye, \(personName)!")
+  }
+```
 ***
 ## Ruby
 ### Block
