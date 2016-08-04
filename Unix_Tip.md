@@ -30,6 +30,12 @@ flow control should be surrounded by {}
 ```
 cat /click/srcr2/es0/stats_xml  | awk '/5B:01/ {set=1} {if(set==1){print}} /<\/entry>/ {set=0;}'
 ```
+
+## reformat using awk
+```
+cat /proc/slabinfo | awk 'BEGIN{ OFS=" "}; {$1=$1; print $0}'
+```
+
 #xargs
 Reference: www.thegeekstuff.com
 ```
