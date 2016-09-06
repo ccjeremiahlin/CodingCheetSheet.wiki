@@ -7,6 +7,10 @@ FS: Input Field Separator
 OFS: Outout Field Separator
 NF: Number of Fields Variable
 NR: The number of Records (current line) Variable
+## invert match 
+```
+awk '!/total/ {print}'
+```
 ## Switch case of different match results
 ```
 awk '/exp1/{action1; next} /exp2/ {action2; next} 1'
@@ -56,6 +60,10 @@ $ find . -name '*.c' | xargs grep 'stdlib.h'
 ./xvirus.c:#include
 ./temp.c:#include
 ```
+
+#grep 
+
+-v, --invert-match
 
 #seq
 A good shell utility to generate a range of number
