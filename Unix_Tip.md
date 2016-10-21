@@ -15,6 +15,8 @@ awk '!/total/ {print}'
 ```
 awk '/exp1/{action1; next} /exp2/ {action2; next} 1'
 #1 means the default action, printing the entire line
+
+awk '/exp1|exp2|exp3/ {action;}'
 ```
 ## Change delimiter
 ```
